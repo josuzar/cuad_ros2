@@ -1,0 +1,24 @@
+ros_parameters:
+  joints_map:
+    back_iz:
+      - torso_cadera_back_iz
+      - cadera_antebrazo_back_iz
+      - antebrazo_brazo_back_iz
+      - brazo_back_iz_final_joint
+    back_de:
+      - torso_cadera_back_de
+      - cadera_antebrazo_back_de
+      - antebrazo_brazo_back_de
+      - brazo_back_de_final_joint
+    ade_iz:
+      - torso_cadera_ade_iz
+      - cadera_antebrazo_ade_iz
+      - antebrazo_brazo_ade_iz
+      - brazo_ade_iz_final_joint
+    ade_de:
+      - torso_cadera_ade_de
+      - cadera_antebrazo_ade_de
+      - antebrazo_brazo_ade_de
+      - brazo_ade_de_final_joint
+
+      

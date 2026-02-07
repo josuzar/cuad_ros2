@@ -1,0 +1,271 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 250 # Hz   La medida buena fue de 250 , pero 1000 es mejor
+
+    joint_group_effort_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      use_sim_time: true 
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+joint_group_effort_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints:
+      - torso_cadera_back_iz
+      - cadera_antebrazo_back_iz
+      - antebrazo_brazo_back_iz
+      - torso_cadera_back_de
+      - cadera_antebrazo_back_de
+      - antebrazo_brazo_back_de
+      - torso_cadera_ade_iz
+      - cadera_antebrazo_ade_iz
+      - antebrazo_brazo_ade_iz
+      - torso_cadera_ade_de
+      - cadera_antebrazo_ade_de
+      - antebrazo_brazo_ade_de
+    allow_partial_joints: true
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0 # Defaults to 50
+    action_monitor_rate: 20.0 # Defaults to 20
+    open_loop_control: false
+    allow_integration_in_goal_trajectories: true
+
+
+
+
+
+    # gains:
+    #   # PATA TRASERA IZQUIERDA
+    #   torso_cadera_back_iz     : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA TRASERA DERECHA
+    #   torso_cadera_back_de     : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA DELANTERA IZQUIERDA
+    #   torso_cadera_ade_iz      : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA DELANTERA DERECHA
+    #   torso_cadera_ade_de      : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   : {p: 45.0, i: 0.00, d: 0.15, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+
+
+
+
+
+
+    # gains:
+    #   # PATA TRASERA IZQUIERDA
+    #   torso_cadera_back_iz      : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz  : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz   : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA TRASERA DERECHA
+    #   torso_cadera_back_de      : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de  : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de   : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA DELANTERA IZQUIERDA
+    #   torso_cadera_ade_iz       : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz   : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz    : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+      
+    #   # PATA DELANTERA DERECHA
+    #   torso_cadera_ade_de       : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de   : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de    : {p: 80.0, i: 0.00, d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+ 
+
+
+
+
+
+
+#  #para ganancias de 500  Hz
+#     gains:
+#       torso_cadera_back_iz     :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       cadera_antebrazo_back_iz :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       antebrazo_brazo_back_iz  :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       torso_cadera_back_de     :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       cadera_antebrazo_back_de :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       antebrazo_brazo_back_de  :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       torso_cadera_ade_iz      :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       cadera_antebrazo_ade_iz  :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       antebrazo_brazo_ade_iz   :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       torso_cadera_ade_de      :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       cadera_antebrazo_ade_de  :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+#       antebrazo_brazo_ade_de   :  {p: 350.0, i: 0.01, d: 0.2, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+    
+
+
+    gains:
+      torso_cadera_back_iz     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_iz : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_back_de     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_de : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_iz      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_iz   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_de      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_de   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+
+
+
+#########################################################################
+########################## Actuales  ####################################
+#########################################################################
+
+    # gains:
+    #   torso_cadera_back_iz     : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_back_de     : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_iz      : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_de      : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   : {p: 300.0, i: 0.01, d: 0.8, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+
+
+    # gains:
+    #   torso_cadera_back_iz     : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_back_de     : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_iz      : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_de      : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   : {p: 201.0, i: 0.02, d: 0.2, i_clamp: 1.5, ff_velocity_scale: 0.02}
+
+    # gains:
+    #   torso_cadera_back_iz     : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_back_de     : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_iz      : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_de      : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   : {p: 351.0, i: 0.01,  d: 0.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+
+    # gains:
+    #   torso_cadera_back_iz     :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_back_de     :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_iz      :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_de      :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   :  {p: 70.0 , i: 0.4, d: 1.50, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+
+
+
+    # gains:
+    #   torso_cadera_back_iz     : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   cadera_antebrazo_back_iz : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   antebrazo_brazo_back_iz  : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   torso_cadera_back_de     : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   cadera_antebrazo_back_de : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   antebrazo_brazo_back_de  : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   torso_cadera_ade_iz      : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   cadera_antebrazo_ade_iz  : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   antebrazo_brazo_ade_iz   : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   torso_cadera_ade_de      : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   cadera_antebrazo_ade_de  : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+    #   antebrazo_brazo_ade_de   : {p: 100.0, i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 1.0}
+
+
+
+
+
+
+
+    # gains:
+    #   torso_cadera_back_iz     :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_iz :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_iz  :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_back_de     :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_back_de :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_back_de  :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_iz      :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_iz  :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_iz   :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   torso_cadera_ade_de      :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   cadera_antebrazo_ade_de  :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+    #   antebrazo_brazo_ade_de   :  {p: 100.0 , i: 0.2, d: 1.0, i_clamp: 2.5, ff_velocity_scale: 0.02}
+
+
+
+
+
+
+
+# controller_manager:
+#   ros__parameters:
+#     use_sim_time: True
+#     update_rate: 200 # Hz (La medida buena fue de 100)
+
+#     joint_state_broadcaster:
+#       type: joint_state_broadcaster/JointStateBroadcaster
+
+#     joint_effort_test_controller:
+#       type: effort_controllers/JointGroupEffortController
+
+
+
+# joint_effort_test_controller:
+#   ros__parameters:
+#     use_sim_time: True
+#     joints:
+#       - torso_cadera_back_iz
+#       - cadera_antebrazo_back_iz
+#       - antebrazo_brazo_back_iz
+#       - torso_cadera_back_de
+#       - cadera_antebrazo_back_de
+#       - antebrazo_brazo_back_de
+#       - torso_cadera_ade_iz
+#       - cadera_antebrazo_ade_iz
+#       - antebrazo_brazo_ade_iz
+#       - torso_cadera_ade_de
+#       - cadera_antebrazo_ade_de
+#       - antebrazo_brazo_ade_de
+#     command_interfaces:
+#       - effort
+#     state_interfaces:
+#       - position
+#       - velocity
+#     state_publish_rate: 250.0

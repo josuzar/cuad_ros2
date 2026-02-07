@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!-- Macro para la configuración de plugins de Gazebo -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+<xacro:macro name="gazebo_plugins_macro" params="" >
+
+  <gazebo>
+    <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
+      <robot_sim_type>gazebo_ros2_control/GazeboSystem</robot_sim_type>
+      <parameters>$(find cuad_gazebo)/config/controladores.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- Configuraciones adicionales para algunos links -->
+  <gazebo reference="brazo_ade_de">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_ade_de_final">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_ade_iz">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_ade_iz_final">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_back_de">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_back_de_final">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_back_iz">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+  <gazebo reference="brazo_back_iz_final">
+    <kp>500.0</kp>
+    <kd>50.0</kd>
+    <mu1>100.0</mu1>
+    <mu2>80.0</mu2>
+  </gazebo>
+
+</xacro:macro>
+</robot>

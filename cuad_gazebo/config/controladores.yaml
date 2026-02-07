@@ -1,0 +1,66 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 250 # Hz   La medida buena fue de 250 , pero 1000 es mejor
+
+    joint_group_effort_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      use_sim_time: true 
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+
+#  # LOS 4 BROADCASTERS
+#     ft_broadcaster_back_iz:
+#       type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+ 
+joint_group_effort_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints:
+      - torso_cadera_back_iz
+      - cadera_antebrazo_back_iz
+      - antebrazo_brazo_back_iz
+      - torso_cadera_back_de
+      - cadera_antebrazo_back_de
+      - antebrazo_brazo_back_de
+      - torso_cadera_ade_iz
+      - cadera_antebrazo_ade_iz
+      - antebrazo_brazo_ade_iz
+      - torso_cadera_ade_de
+      - cadera_antebrazo_ade_de
+      - antebrazo_brazo_ade_de
+    allow_partial_joints: true
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    state_publish_rate: 50.0 # Defaults to 50
+    action_monitor_rate: 20.0 # Defaults to 20
+    open_loop_control: false
+    allow_integration_in_goal_trajectories: true
+
+
+
+
+    gains:
+      torso_cadera_back_iz     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_iz : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_back_de     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_de : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_iz      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_iz   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_de      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_de   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+
+# 1. TRASERA IZQUIERDA
+# ft_broadcaster_back_iz:
+#   ros__parameters:
+#     sensor_name: back_iz_contact_sensor
+#     frame_id: brazo_back_iz_final  # El link del pie
+

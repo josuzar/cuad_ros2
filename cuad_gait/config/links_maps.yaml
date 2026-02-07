@@ -1,0 +1,23 @@
+ros_parameters:
+  links_map:
+    base: base_link
+    back_iz:
+      - cadera_back_iz
+      - antebrazo_back_iz
+      - brazo_back_iz
+      - brazo_back_iz_final
+    back_de:
+      - cadera_back_de
+      - antebrazo_back_de
+      - brazo_back_de
+      - brazo_back_de_final
+    ade_de:
+      - cadera_ade_de
+      - antebrazo_ade_de
+      - brazo_ade_de
+      - brazo_ade_de_final
+    ade_iz:
+      - cadera_ade_iz
+      - antebrazo_ade_iz
+      - brazo_ade_iz
+      - brazo_ade_iz_final

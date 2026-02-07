@@ -1,0 +1,106 @@
+controller_manager:
+  ros__parameters:
+    use_sim_time: true
+    update_rate: 250 # Hz
+
+    joint_group_effort_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      use_sim_time: true 
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    
+    # LOS 4 BROADCASTERS
+    ft_broadcaster_back_iz:
+      type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+    
+    ft_broadcaster_back_de:
+      type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+
+    ft_broadcaster_ade_iz:
+      type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+
+    ft_broadcaster_ade_de:
+      type: force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster
+
+
+# CONFIGURACIÓN DE MOTORES (Igual que siempre)
+joint_group_effort_controller:
+  ros__parameters:
+    use_sim_time: true
+    joints:
+      - torso_cadera_back_iz
+      - cadera_antebrazo_back_iz
+      - antebrazo_brazo_back_iz
+      - torso_cadera_back_de
+      - cadera_antebrazo_back_de
+      - antebrazo_brazo_back_de
+      - torso_cadera_ade_iz
+      - cadera_antebrazo_ade_iz
+      - antebrazo_brazo_ade_iz
+      - torso_cadera_ade_de
+      - cadera_antebrazo_ade_de
+      - antebrazo_brazo_ade_de
+    command_interfaces:
+      - effort
+    state_interfaces:
+      - position
+      - velocity
+    interpolation_method: splines
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    open_loop_control: false
+    allow_partial_joints: true
+    allow_integration_in_goal_trajectories: true
+    constraints:
+      stopped_velocity_tolerance: 0.1 # Defaults to 0.2
+      goal_time: 0.0 # Defaults to 0.0 (start immediately)
+
+    gains:
+
+
+    # gains:
+      torso_cadera_back_iz     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_iz : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_back_de     : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_back_de : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_back_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_iz      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_iz  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_iz   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      torso_cadera_ade_de      : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      cadera_antebrazo_ade_de  : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+      antebrazo_brazo_ade_de   : {p: 100.0, i: 0.2, d: 0.22, i_clamp: 2.5}
+
+
+
+
+
+
+
+# =========================================================
+# CONFIGURACIÓN CORREGIDA (SOLO MAPEO MANUAL)
+# =========================================================
+
+# 1. TRASERA IZQUIERDA
+ft_broadcaster_back_iz:
+  ros__parameters:
+    sensor_name: ft_sensor_back_iz
+    frame_id: brazo_back_iz_final  # El link del pie
+# 2. TRASERA DERECHA
+ft_broadcaster_back_de:
+  ros__parameters:
+    sensor_name: ft_sensor_back_de
+    frame_id: brazo_back_de_final
+
+# 3. DELANTERA IZQUIERDA
+ft_broadcaster_ade_iz:
+  ros__parameters:
+    sensor_name: ft_sensor_ade_iz
+    frame_id: brazo_ade_iz_final
+
+# 4. DELANTERA DERECHA
+ft_broadcaster_ade_de:
+  ros__parameters:
+    sensor_name: ft_sensor_ade_de
+    frame_id: brazo_ade_de_final
