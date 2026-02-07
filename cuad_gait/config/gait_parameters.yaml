@@ -1,6 +1,0 @@
-robot_marcha:
-  ros__parameters:
-    gait_frequency: 1.5         # Frecuencia de la marcha (Hz)
-    step_height: 0.05          # Altura del paso en metros
-    phase_offset: 0.5          # Offset de fase entre patas diagonales
-# etc...

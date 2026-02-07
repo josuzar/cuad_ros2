@@ -1,7 +1,0 @@
-robot_marcha:
-  ros__parameters:
-    roll_gain: 10.0
-    pitch_gain: 10.0
-    yaw_gain: 5.0
-    height: 0.3
-# Parámetros para mantener la postura del cuerpo
